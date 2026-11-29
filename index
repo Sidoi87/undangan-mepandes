@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Undangan Upacara Mepandes</title>
+  <meta name="description" content="Om Swastiastu, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada Upacara Mepandes." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Cormorant Garamond & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            gold: {
+              400: '#D4AF37',
+              500: '#B89024',
+              600: '#9A7418',
+            },
+            dark: {
+              900: '#12100E',
+              800: '#1C1915',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Animasi putar ikon musik */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spinSlow 8s linear infinite;
+    }
+    .paused {
+      animation-play-state: paused;
+    }
+  </style>
+</head>
+<body class="bg-dark-900 text-stone-100 font-sans antialiased overflow-hidden" id="body-wrapper">
+
+  <!-- AUDIO LATAR (Ganti src dengan file mp3 instrumen rindik/gamelan Anda) -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="assets/musik-mepandes.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- TOMBOL KONTROL MUSIK MELAYANG -->
+  <button
+    id="music-toggle"
+    onclick="toggleMusic()"
+    aria-label="Putar atau Jeda Musik"
+    class="fixed bottom-5 right-5 z-40 hidden items-center justify-center w-12 h-12 rounded-full bg-gold-500/90 text-dark-900 shadow-lg border border-gold-400 backdrop-blur-sm hover:bg-gold-400 transition"
+  >
+    <svg id="music-icon" class="w-6 h-6 animate-spin-slow" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+    </svg>
+  </button>
+
+  <!-- ==================== 1. COVER / SAMPUL UNDANGAN ==================== -->
+  <section
+    id="cover-screen"
+    class="fixed inset-0 z-50 flex flex-col items-center justify-between px-6 py-12 text-center bg-cover bg-center transition-transform duration-700 ease-in-out"
+    style="background-image: linear-gradient(to bottom, rgba(18,16,14,0.72), rgba(18,16,14,0.92)), url('https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=80');"
+  >
+    <div class="mt-4">
+      <p class="text-xs uppercase tracking-[0.3em] text-gold-400 mb-2">Undangan Upacara Manusa Yadnya</p>
+      <h1 class="font-serif text-4xl sm:text-5xl font-bold text-white tracking-wide">Mepandes / Potong Gigi</h1>
+    </div>
+
+    <div class="my-auto max-w-md">
+      <p class="font-serif italic text-xl text-gold-400 mb-2">Om Swastiastu</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-white leading-snug">
+        Putu Arya Pratama<br/>
+        <span class="text-gold-400 text-2xl">&amp;</span><br/>
+        Kadek Ayu Lestari
+      </h2>
+      <p class="mt-4 text-sm text-stone-300">Minggu, 20 Desember 2026</p>
+    </div>
+
+    <!-- KOTAK NAMA TAMU DINAMIS -->
+    <div class="w-full max-w-sm bg-dark-800/80 border border-gold-500/40 rounded-2xl p-5 backdrop-blur-md">
+      <p class="text-xs text-stone-400 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+      <p id="guest-name" class="font-serif text-2xl font-bold text-gold-400 break-words">
+        Tamu Undangan
+      </p>
+      <p class="text-[11px] text-stone-400 mt-1 mb-4">Mohon maaf apabila ada kesalahan penulisan nama/gelar</p>
+
+      <button
+        onclick="openInvitation()"
+        class="w-full py-3 px-6 rounded-xl bg-gold-500 hover:bg-gold-400 text-dark-900 font-semibold text-sm tracking-wide transition shadow-md cursor-pointer"
+      >
+        Buka Undangan
+      </button>
+    </div>
+  </section>
+
+  <!-- ==================== KONTEN UTAMA UNDANGAN ==================== -->
+  <main id="main-content" class="max-w-xl mx-auto bg-dark-800 min-h-screen shadow-2xl border-x border-stone-800">
+
+    <!-- 2. HERO / PEMBUKA -->
+    <section class="relative px-6 pt-16 pb-12 text-center border-b border-stone-800">
+      <p class="text-xs uppercase tracking-[0.25em] text-gold-400 mb-3">Om Swastiastu</p>
+      <p class="text-sm text-stone-300 leading-relaxed max-w-md mx-auto">
+        Atas Asung Kertha Wara Nugraha Ida Sang Hyang Widhi Wasa / Tuhan Yang Maha Esa, kami bermaksud menyelenggarakan Upacara Manusa Yadnya Mepandes (Potong Gigi) putra-putri kami:
+      </p>
+
+      <!-- PROFIL PESERTA MEPANDES -->
+      <div class="mt-10 space-y-8">
+        <div class="p-6 rounded-2xl bg-dark-900/70 border border-stone-800">
+          <img
+            src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80"
+            alt="Putu Arya Pratama"
+            loading="lazy"
+            class="w-28 h-28 mx-auto rounded-full object-cover border-2 border-gold-400 mb-4"
+          />
+          <h3 class="font-serif text-2xl font-bold text-gold-400">I Putu Arya Pratama, S.Kom.</h3>
+          <p class="text-xs text-stone-400 mt-1">Putra pertama dari pasangan</p>
+          <p class="text-sm text-stone-200 mt-0.5">I Wayan Sudarma &amp; Ni Made Sari</p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-dark-900/70 border border-stone-800">
+          <img
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80"
+            alt="Kadek Ayu Lestari"
+            loading="lazy"
+            class="w-28 h-28 mx-auto rounded-full object-cover border-2 border-gold-400 mb-4"
+          />
+          <h3 class="font-serif text-2xl font-bold text-gold-400">Ni Kadek Ayu Lestari</h3>
+          <p class="text-xs text-stone-400 mt-1">Putri kedua dari pasangan</p>
+          <p class="text-sm text-stone-200 mt-0.5">I Wayan Sudarma &amp; Ni Made Sari</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. COUNTDOWN MENUJU ACARA -->
+    <section class="px-6 py-12 text-center border-b border-stone-800 bg-dark-900/40">
+      <p class="text-xs uppercase tracking-[0.25em] text-gold-400 mb-2">Menuju Hari Bahagia</p>
+      <h2 class="font-serif text-3xl font-bold text-white mb-6">Hitung Mundur Acara</h2>
+
+      <div id="countdown" class="grid grid-cols-4 gap-3 max-w-sm mx-auto">
+        <div class="p-3 rounded-xl bg-dark-900 border border-gold-500/30">
+          <span id="days" class="block font-serif text-2xl sm:text-3xl font-bold text-gold-400">00</span>
+          <span class="text-[11px] uppercase tracking-wider text-stone-400">Hari</span>
+        </div>
+        <div class="p-3 rounded-xl bg-dark-900 border border-gold-500/30">
+          <span id="hours" class="block font-serif text-2xl sm:text-3xl font-bold text-gold-400">00</span>
+          <span class="text-[11px] uppercase tracking-wider text-stone-400">Jam</span>
+        </div>
+        <div class="p-3 rounded-xl bg-dark-900 border border-gold-500/30">
+          <span id="minutes" class="block font-serif text-2xl sm:text-3xl font-bold text-gold-400">00</span>
+          <span class="text-[11px] uppercase tracking-wider text-stone-400">Menit</span>
+        </div>
+        <div class="p-3 rounded-xl bg-dark-900 border border-gold-500/30">
+          <span id="seconds" class="block font-serif text-2xl sm:text-3xl font-bold text-gold-400">00</span>
+          <span class="text-[11px] uppercase tracking-wider text-stone-400">Detik</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WAKTU & LOKASI ACARA -->
+    <section class="px-6 py-12 text-center border-b border-stone-800">
+      <p class="text-xs uppercase tracking-[0.25em] text-gold-400 mb-2">Waktu &amp; Tempat</p>
+      <h2 class="font-serif text-3xl font-bold text-white mb-6">Resepsi Mepandes</h2>
+
+      <div class="p-6 rounded-2xl bg-dark-900/80 border border-gold-500/30 space-y-4">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-stone-400">Hari / Tanggal</p>
+          <p class="font-serif text-xl font-semibold text-white mt-1">Minggu, 20 Desember 2026</p>
+        </div>
+
+        <div class="border-t border-stone-800 pt-4">
+          <p class="text-xs uppercase tracking-widest text-stone-400">Pukul</p>
+          <p class="text-base font-medium text-gold-400 mt-1">11.00 WITA – Selesai</p>
+        </div>
+
+        <div class="border-t border-stone-800 pt-4">
+          <p class="text-xs uppercase tracking-widest text-stone-400">Lokasi</p>
+          <p class="font-medium text-white mt-1">Br. Tengah, Desa Sukawati, Gianyar, Bali</p>
+        </div>
+
+        <div class="pt-3">
+          <a
+            href="https://maps.google.com/?q=-8.5973,115.2836"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-dark-900 font-semibold text-sm transition"
+          >
+            Buka Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GALERI FOTO -->
+    <section class="px-6 py-12 border-b border-stone-800">
+      <div class="text-center mb-6">
+        <p class="text-xs uppercase tracking-[0.25em] text-gold-400 mb-2">Momen Bahagia</p>
+        <h2 class="font-serif text-3xl font-bold text-white">Galeri Foto</h2>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <img
+          src="https://images.unsplash.com/photo-1555400038-63f5ba517a47?auto=format&fit=crop&w=600&q=80"
+          alt="Galeri 1"
+          loading="lazy"
+          onclick="openLightbox(this.src)"
+          class="w-full h-44 object-cover rounded-xl cursor-pointer hover:opacity-90 transition border border-stone-800"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=600&q=80"
+          alt="Galeri 2"
+          loading="lazy"
+          onclick="openLightbox(this.src)"
+          class="w-full h-44 object-cover rounded-xl cursor-pointer hover:opacity-90 transition border border-stone-800"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1537953773345-d172ccf13cf1?auto=format&fit=crop&w=600&q=80"
+          alt="Galeri 3"
+          loading="lazy"
+          onclick="openLightbox(this.src)"
+          class="w-full h-44 object-cover rounded-xl cursor-pointer hover:opacity-90 transition border border-stone-800"
+        />
+        <img
+          src="https://images.unsplash.com/photo-1544644181-1484b3fdfc62?auto=format&fit=crop&w=600&q=80"
+          alt="Galeri 4"
+          loading="lazy"
+          onclick="openLightbox(this.src)"
+          class="w-full h-44 object-cover rounded-xl cursor-pointer hover:opacity-90 transition border border-stone-800"
+        />
+      </div>
+    </section>
+
+    <!-- 6. AMPLOP DIGITAL (OPSIONAL) -->
+    <section class="px-6 py-12 text-center border-b border-stone-800 bg-dark-900/40">
+      <p class="text-xs uppercase tracking-[0.25em] text-gold-400 mb-2">Tanda Kasih</p>
+      <h2 class="font-serif text-3xl font-bold text-white mb-3">Amplop Digital</h2>
+      <p class="text-xs text-stone-400 max-w-sm mx-auto mb-6">
+        Doa restu Bapak/Ibu/Saudara/i merupakan karunia yang sangat berarti bagi kami. Namun jika ingin memberikan tanda kasih secara digital, dapat melalui rekening berikut:
+      </p>
+
+      <div class="p-5 rounded-2xl bg-dark-900 border border-stone-800 max-w-sm mx-auto">
+        <p class="text-xs font-semibold uppercase tracking-wider text-gold-400">Bank BPD Bali / BCA</p>
+        <p id="norek-text" class="text-lg font-mono font-bold text-white mt-1">1234567890</p>
+        <p class="text-xs text-stone-400 mt-0.5">a.n. I Wayan Sudarma</p>
+        <button
+          onclick="copyRekening()"
+          id="copy-btn"
+          class="mt-3 px-4 py-1.5 rounded-lg bg-stone-800 hover:bg-stone-700 text-xs text-gold-400 border border-gold-500/30 transition cursor-pointer"
+        >
+          Salin Nomor Rekening
+        </button>
+      </div>
+    </section>
+
+    <!-- 7. PENUTUP -->
+    <footer class="px-6 py-14 text-center">
+      <p class="text-sm text-stone-300 leading-relaxed max-w-md mx-auto">
+        Merupakan suatu kehormatan dan kebahagiaan bagi kami sekeluarga apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan doa restu.
+      </p>
+      <p class="font-serif italic text-xl text-gold-400 mt-6">Om Santih, Santih, Santih Om</p>
+      <p class="text-xs text-stone-400 mt-6">Kami yang berbahagia,<br/><strong class="text-stone-200">Keluarga Besar I Wayan Sudarma</strong></p>
+    </footer>
+  </main>
+
+  <!-- MODAL LIGHTBOX GALERI -->
+  <div
+    id="lightbox"
+    onclick="closeLightbox()"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 p-4"
+  >
+    <img id="lightbox-img" src="" alt="Preview" class="max-h-[85vh] max-w-full rounded-xl shadow-2xl" />
+  </div>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    // 1. BACA PARAMETER NAMA TAMU (?to=...) DARI URL
+    (function setGuestNameFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const guestParam = params.get('to');
+      const guestElement = document.getElementById('guest-name');
+
+      if (guestParam && guestParam.trim() !== '') {
+        guestElement.textContent = guestParam.trim();
+      }
+    })();
+
+    // 2. BUKA COVER UNDANGAN & PUTAR MUSIK
+    const bgMusic = document.getElementById('bg-music');
+    const musicToggle = document.getElementById('music-toggle');
+    const musicIcon = document.getElementById('music-icon');
+    let isPlaying = false;
+
+    function openInvitation() {
+      const cover = document.getElementById('cover-screen');
+      const body = document.getElementById('body-wrapper');
+
+      // Geser cover ke atas
+      cover.style.transform = 'translateY(-100%)';
+      body.classList.remove('overflow-hidden');
+
+      // Tampilkan tombol musik & mulai putar audio
+      musicToggle.classList.remove('hidden');
+      musicToggle.classList.add('flex');
+
+      bgMusic.play().then(() => {
+        isPlaying = true;
+        musicIcon.classList.remove('paused');
+      }).catch(() => {
+        // Jika file audio belum dipasang / diblokir, ikon tetap dalam mode jeda
+        isPlaying = false;
+        musicIcon.classList.add('paused');
+      });
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        bgMusic.pause();
+        isPlaying = false;
+        musicIcon.classList.add('paused');
+      } else {
+        bgMusic.play();
+        isPlaying = true;
+        musicIcon.classList.remove('paused');
+      }
+    }
+
+    // 3. COUNTDOWN TIMER (Ganti tanggal sesuai jadwal acara Anda)
+    const targetDate = new Date('2026-12-20T11:00:00+08:00').getTime();
+
+    const countdownInterval = setInterval(() => {
+      const now = new Date().getTime();
+      const distance = targetDate - now;
+
+      if (distance <= 0) {
+        clearInterval(countdownInterval);
+        document.getElementById('countdown').innerHTML =
+          '<p class="col-span-4 text-gold-400 font-serif text-xl">Acara Sedang Berlangsung / Telah Selesai</p>';
+        return;
+      }
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById('days').textContent = String(days).padStart(2, '0');
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }, 1000);
+
+    // 4. LIGHTBOX GALERI FOTO
+    function openLightbox(src) {
+      const lightbox = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lightbox = document.getElementById('lightbox');
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    }
+
+    // 5. SALIN NOMOR REKENING
+    function copyRekening() {
+      const norek = document.getElementById('norek-text').textContent;
+      navigator.clipboard.writeText(norek).then(() => {
+        const btn = document.getElementById('copy-btn');
+        btn.textContent = 'Nomor Rekening Tersalin!';
+        setTimeout(() => {
+          btn.textContent = 'Salin Nomor Rekening';
+        }, 2500);
+      });
+    }
+  </script>
+</body>
+</html>
